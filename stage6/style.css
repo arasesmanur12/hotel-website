@@ -1,0 +1,457 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  color: #173b36;
+  background: #fff8ec;
+}
+
+.site-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 28px;
+  align-items: end;
+  padding: 32px;
+  color: white;
+  background: #0f5c56;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #ffcf56;
+  font-weight: 800;
+}
+
+h1,
+h2,
+h3,
+legend {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 72px);
+}
+
+h2,
+h3,
+legend {
+  margin-top: 0;
+  color: #0f5c56;
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(5, max-content);
+  gap: 8px;
+}
+
+a,
+.confirm-button {
+  padding: 10px 12px;
+  color: #173b36;
+  background: #ffcf56;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.site-layout {
+  display: grid;
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.intro-panel,
+.reservation-section,
+.location-section,
+.gallery-section {
+  display: grid;
+  gap: 22px;
+}
+
+.intro-panel {
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: stretch;
+}
+
+.intro-panel > img {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.intro-copy,
+.location-section,
+.summary,
+fieldset {
+  padding: 24px;
+  background: white;
+  border: 1px solid #e5d4b4;
+  border-radius: 8px;
+}
+
+.service-list {
+  display: grid;
+  gap: 12px;
+}
+
+.service-list article {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  background: #f3fbf8;
+  border: 1px solid #d2ebe2;
+  border-radius: 8px;
+}
+
+i {
+  color: #e69a2e;
+}
+
+.reservation-section {
+  grid-template-columns: 1fr 340px;
+  grid-template-areas:
+    "heading heading"
+    "rooms summary"
+    "form summary";
+}
+
+.section-heading {
+  grid-area: heading;
+}
+
+.room-options {
+  grid-area: rooms;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.room-card {
+  display: grid;
+  gap: 8px;
+  min-height: 220px;
+  padding: 12px;
+  color: #173b36;
+  background: #f3fbf8;
+  border: 1px solid #bddfd4;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.room-card:hover,
+.room-card.is-selected {
+  background: #0f5c56;
+  color: white;
+  border-color: #0f5c56;
+}
+
+.room-card img,
+.gallery-section img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.previewable-photo {
+  cursor: zoom-in;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.previewable-photo:hover,
+.previewable-photo:focus {
+  filter: saturate(1.08);
+  transform: scale(1.03);
+  outline: 3px solid #ffcf56;
+  outline-offset: 3px;
+}
+
+.room-card strong {
+  font-size: 30px;
+}
+
+.reservation-form {
+  grid-area: form;
+  display: grid;
+  gap: 16px;
+}
+
+fieldset {
+  margin: 0;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  font-weight: 800;
+}
+
+input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid #d2c3a5;
+  border-radius: 8px;
+  font: inherit;
+}
+
+input.is-invalid {
+  border-color: #c43b2f;
+  background: #fff3ef;
+  outline: 3px solid rgba(196, 59, 47, 0.18);
+}
+
+.validation-messages {
+  display: none;
+  padding: 14px 16px;
+  color: #7f2018;
+  background: #fff3ef;
+  border: 1px solid #f0afa6;
+  border-radius: 8px;
+}
+
+.validation-messages.is-visible {
+  display: block;
+}
+
+.validation-messages strong {
+  display: block;
+  font-weight: 800;
+}
+
+.validation-messages ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.meal-plan-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.meal-plan-card {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 8px 10px;
+  align-items: start;
+  margin: 0;
+  padding: 14px;
+  background: #f3fbf8;
+  border: 1px solid #bddfd4;
+  border-radius: 8px;
+}
+
+.meal-plan-card input {
+  margin: 3px 0 0;
+}
+
+.meal-plan-card span,
+.meal-plan-card small {
+  grid-column: 2;
+}
+
+.meal-plan-card small {
+  color: #5d705f;
+  font-weight: 600;
+}
+
+.checkbox-row {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.checkbox-row input {
+  margin: 0;
+}
+
+.form-note {
+  color: #6b5c45;
+  font-size: 14px;
+}
+
+.summary {
+  grid-area: summary;
+  align-self: start;
+  position: sticky;
+  top: 16px;
+  background: #173b36;
+  color: white;
+}
+
+.summary h3 {
+  color: #ffcf56;
+}
+
+.room-note,
+.reservation-status {
+  color: #ffcf56;
+  font-weight: 800;
+}
+
+.total {
+  margin-bottom: 0;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.confirm-button {
+  justify-self: start;
+  font-size: 16px;
+}
+
+.location-section {
+  grid-template-columns: 1fr max-content;
+  align-items: center;
+}
+
+.whatsapp-link {
+  color: white;
+  background: #128c7e;
+}
+
+.whatsapp-link i {
+  color: white;
+}
+
+.gallery-section {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.gallery-section h2 {
+  grid-column: 1 / -1;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-weight: 800;
+}
+
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  place-items: center;
+  padding: 28px;
+  background: rgba(8, 32, 30, 0.86);
+}
+
+.photo-lightbox.is-open {
+  display: grid;
+}
+
+.photo-lightbox img {
+  width: min(92vw, 980px);
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 8px;
+  background: white;
+}
+
+.photo-lightbox p {
+  margin: 12px 0 0;
+  color: white;
+  font-weight: 800;
+}
+
+.close-lightbox {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #173b36;
+  background: #ffcf56;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.close-lightbox i {
+  color: #173b36;
+}
+
+@media (max-width: 980px) {
+  .site-header,
+  .intro-panel,
+  .reservation-section,
+  .location-section {
+    grid-template-columns: 1fr;
+  }
+
+  nav,
+  .room-options,
+  .gallery-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reservation-section {
+    grid-template-areas:
+      "heading"
+      "rooms"
+      "form"
+      "summary";
+  }
+
+  .summary {
+    position: static;
+  }
+
+  .input-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .site-header,
+  .site-layout {
+    padding: 20px;
+  }
+
+  nav,
+  .room-options,
+  .gallery-section,
+  .input-grid,
+  .two-columns,
+  .meal-plan-group {
+    grid-template-columns: 1fr;
+  }
+}

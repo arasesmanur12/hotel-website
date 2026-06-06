@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bali Breeze Boutique Hotel | Reservation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow"><i class="fa-solid fa-location-dot"></i> Uluwatu, 0.5 km from Suluban Beach</p>
+      <h1>Bali Breeze Boutique Hotel</h1>
+      <p>A creative boutique stay with beach access, tropical rooms, spa appointments, and easy island transportation.</p>
+    </div>
+    <nav aria-label="Hotel sections">
+      <a href="../index.html">Landing</a>
+      <a href="#information">Information</a>
+      <a href="#reservation">Reservation</a>
+      <a href="#location">Location</a>
+      <a href="#photos">Photos</a>
+    </nav>
+  </header>
+
+  <main class="site-layout">
+    <section id="information" class="intro-panel">
+      <img src="../assets/bali-breeze-hero.png" alt="Bali inspired boutique hotel with tropical pool and beach feeling">
+      <div class="intro-copy">
+        <h2>Information</h2>
+        <p>Bali Breeze is designed for young travelers who want a colorful Uluwatu stay close to Suluban Beach, beach access, good food hours, and practical transportation options.</p>
+        <div class="service-list">
+          <article><i class="fa-solid fa-mug-saucer"></i><span>Free tea time between 12:00 and 16:00 for Breakfast Included guests</span></article>
+          <article><i class="fa-solid fa-utensils"></i><span>Open buffet breakfast between 08:00 and 11:00</span></article>
+          <article><i class="fa-solid fa-plate-wheat"></i><span>All Inclusive concept includes three open buffet meals</span></article>
+          <article><i class="fa-solid fa-headset"></i><span>24/7 reception support</span></article>
+          <article><i class="fa-solid fa-plane-arrival"></i><span>Free airport transfer</span></article>
+          <article><i class="fa-solid fa-car"></i><span>Car rental for $12 per day</span></article>
+          <article><i class="fa-solid fa-motorcycle"></i><span>Motorbike rental request available</span></article>
+          <article><i class="fa-solid fa-spa"></i><span>Spa appointments at reception</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservation" class="reservation-section">
+      <div class="section-heading">
+        <h2>Reservation</h2>
+        <p>Children aged 0-6 stay free. Children older than 6 are charged as regular guests.</p>
+        <p>Breakfast Included includes open buffet breakfast and free tea time. All Inclusive includes three open buffet meals during the day and adds $25 per paying guest per night.</p>
+      </div>
+
+      <div class="room-options" aria-label="Room packages">
+        <button class="room-card" data-room="Economy Room" data-price="40">
+          <img src="../assets/economy-room.png" alt="Economy room">
+          <span>Economy Room</span>
+          <strong>$40</strong>
+        </button>
+        <button class="room-card" data-room="Deluxe Room" data-price="60">
+          <img src="../assets/deluxe-room.png" alt="Deluxe room">
+          <span>Deluxe Room</span>
+          <strong>$60</strong>
+        </button>
+        <button class="room-card" data-room="Family Room" data-price="80">
+          <img src="../assets/family-room.png" alt="Family room">
+          <span>Family Room</span>
+          <strong>$80</strong>
+        </button>
+        <button class="room-card" data-room="Honeymoon Suite" data-price="100">
+          <img src="../assets/honeymoon-suite.png" alt="Honeymoon suite">
+          <span>Honeymoon Suite</span>
+          <strong>$100</strong>
+        </button>
+      </div>
+
+      <form id="reservationForm" class="reservation-form" novalidate>
+        <fieldset>
+          <legend>Guest Details</legend>
+          <label for="guestName">Full Name</label>
+          <input id="guestName" name="guestName" type="text" minlength="3" autocomplete="name" placeholder="Your full name" required>
+
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+
+          <label for="whatsapp">WhatsApp Number</label>
+          <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+62 812..." required>
+
+          <label for="arrivalTime">Arrival Time</label>
+          <input id="arrivalTime" name="arrivalTime" type="time" required>
+          <p class="form-note">Guests should inform the hotel about their arrival time through WhatsApp before check-in.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Stay Details</legend>
+          <div class="input-grid">
+            <label>
+              Nights
+              <input id="nights" type="number" min="1" step="1" value="1" required>
+            </label>
+            <label>
+              Adults
+              <input id="adults" type="number" min="1" step="1" value="1" required>
+            </label>
+            <label>
+              Children 0-6
+              <input id="childFree" type="number" min="0" step="1" value="0">
+            </label>
+            <label>
+              Children 7+
+              <input id="childPaid" type="number" min="0" step="1" value="0">
+            </label>
+          </div>
+
+          <div class="meal-plan-group" aria-label="Meal plan">
+            <label class="meal-plan-card">
+              <input type="radio" name="mealPlan" value="Breakfast Included" data-extra="0" checked>
+              <span>Breakfast Included</span>
+              <small>Open buffet breakfast + free tea time</small>
+            </label>
+            <label class="meal-plan-card">
+              <input type="radio" name="mealPlan" value="All Inclusive" data-extra="25">
+              <span>All Inclusive</span>
+              <small>Three open buffet meals (+$25 per paying guest/night)</small>
+            </label>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="carRental" type="checkbox">
+            Add car rental ($12 per day)
+          </label>
+          <label class="checkbox-row">
+            <input id="motorRental" type="checkbox">
+            Request motorbike rental
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Payment Details</legend>
+          <label for="cardName">Name on Card</label>
+          <input id="cardName" name="cardName" type="text" minlength="3" autocomplete="cc-name" placeholder="Card holder name" required>
+
+          <label for="cardNumber">Card Number</label>
+          <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="1234 5678 9012 3456" required>
+
+          <div class="input-grid two-columns">
+            <label>
+              Expiry Date
+              <input id="expiryDate" name="expiryDate" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" required>
+            </label>
+            <label>
+              CVV
+              <input id="cvv" name="cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="validationMessages" class="validation-messages" aria-live="polite"></div>
+        <button class="confirm-button" type="submit">Complete Reservation</button>
+      </form>
+
+      <aside class="summary" aria-live="polite">
+        <h3>Your Selection</h3>
+        <p id="selectedRoom">No room selected yet.</p>
+        <p id="guestSummary">1 paying guest, 0 free children, 1 night.</p>
+        <p id="roomNote" class="room-note"></p>
+        <p class="total">Total: <span id="totalPrice">$0</span></p>
+        <p id="reservationStatus" class="reservation-status"></p>
+      </aside>
+    </section>
+
+    <section id="location" class="location-section">
+      <div>
+        <h2>Location</h2>
+        <p>Bali Breeze Boutique Hotel is located in Uluwatu, only 0.5 km from Suluban Beach.</p>
+        <p>Motorbike transportation is one of the easiest ways to move around the island, so guests can request motorbike rental during reservation.</p>
+      </div>
+      <a class="whatsapp-link" href="https://wa.me/6281234567890" target="_blank" rel="noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+        Contact on WhatsApp
+      </a>
+    </section>
+
+    <section id="photos" class="gallery-section">
+      <h2>Photos</h2>
+      <figure>
+        <img class="previewable-photo" src="../assets/economy-room.png" alt="Economy room at Bali Breeze Boutique Hotel" tabindex="0">
+        <figcaption>Economy Room</figcaption>
+      </figure>
+      <figure>
+        <img class="previewable-photo" src="../assets/deluxe-room.png" alt="Deluxe room at Bali Breeze Boutique Hotel" tabindex="0">
+        <figcaption>Deluxe Room</figcaption>
+      </figure>
+      <figure>
+        <img class="previewable-photo" src="../assets/family-room.png" alt="Family room at Bali Breeze Boutique Hotel" tabindex="0">
+        <figcaption>Family Room</figcaption>
+      </figure>
+      <figure>
+        <img class="previewable-photo" src="../assets/honeymoon-suite.png" alt="Honeymoon suite at Bali Breeze Boutique Hotel" tabindex="0">
+        <figcaption>Honeymoon Suite</figcaption>
+      </figure>
+      <figure>
+        <img class="previewable-photo" src="../assets/beach-spa.png" alt="Beach and spa area at Bali Breeze Boutique Hotel" tabindex="0">
+        <figcaption>Beach and Spa Area</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <div id="photoLightbox" class="photo-lightbox" role="dialog" aria-label="Large photo preview" aria-hidden="true">
+    <button id="closeLightbox" class="close-lightbox" type="button" aria-label="Close photo preview">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img id="lightboxImage" src="../assets/bali-breeze-hero.png" alt="">
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

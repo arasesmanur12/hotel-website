@@ -1,0 +1,143 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  color: #1f2a24;
+  background: #fbf7ef;
+}
+
+.landing {
+  min-height: 100vh;
+}
+
+.hero {
+  min-height: 72vh;
+  display: grid;
+  align-items: end;
+  padding: 48px;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(6, 37, 35, 0.78), rgba(6, 37, 35, 0.24)),
+    url("assets/bali-breeze-hero.png") center/cover;
+}
+
+.hero-content {
+  max-width: 760px;
+}
+
+.eyebrow {
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(46px, 8vw, 96px);
+  line-height: 0.95;
+}
+
+.tagline {
+  max-width: 660px;
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.hero-actions,
+.stage-links,
+.project-info {
+  display: grid;
+  gap: 16px;
+}
+
+.hero-actions {
+  grid-template-columns: repeat(2, max-content);
+}
+
+a {
+  color: inherit;
+}
+
+.hero-actions a,
+.stage-links a {
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.hero-actions a {
+  padding: 14px 18px;
+  background: #ffcf56;
+  color: #1f2a24;
+  font-weight: 800;
+}
+
+.hero-actions a:last-child {
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+}
+
+.project-info {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 36px 48px;
+}
+
+.project-info article {
+  border: 1px solid #e4d7bd;
+  border-radius: 8px;
+  padding: 24px;
+  background: white;
+}
+
+.project-info h2 {
+  margin-top: 0;
+}
+
+.stage-links {
+  grid-template-columns: repeat(5, minmax(150px, 1fr));
+  padding: 0 48px 48px;
+}
+
+.stage-links a {
+  display: grid;
+  gap: 10px;
+  min-height: 160px;
+  padding: 20px;
+  background: #10433f;
+  color: white;
+}
+
+.stage-links span {
+  color: #ffcf56;
+  font-weight: 800;
+}
+
+.stage-links strong {
+  font-size: 20px;
+}
+
+.stage-links small {
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    padding: 28px;
+  }
+
+  .hero-actions,
+  .project-info,
+  .stage-links {
+    grid-template-columns: 1fr;
+  }
+
+  .project-info,
+  .stage-links {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}

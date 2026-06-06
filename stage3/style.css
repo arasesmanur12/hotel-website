@@ -1,0 +1,56 @@
+body {
+  font-family: "Inter", Arial, sans-serif;
+  color: #173b36;
+  background: #fff8ec;
+}
+
+header {
+  color: white;
+  background: #0f5c56;
+}
+
+h1,
+h2 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+h1 {
+  font-size: 46px;
+}
+
+h2 {
+  color: #0f5c56;
+}
+
+a {
+  color: #ffb84d;
+  font-weight: 800;
+}
+
+img {
+  width: 100%;
+  max-width: 780px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  color: white;
+  background: #0f5c56;
+}
+
+td {
+  background: #ffffff;
+}
+
+th,
+td {
+  border: 1px solid #d9b36c;
+}
+
+i {
+  color: #ffb84d;
+}
